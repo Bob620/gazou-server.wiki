@@ -1,4 +1,3 @@
-
 # Websocket Protocol 1.0.x
 All json is formatted with this structure. The data field can have any type inside it, as defined by the specific call
 ```json
@@ -114,7 +113,6 @@ All json is formatted with this structure. The data field can have any type insi
 ```
 
 ## upload
-
 #### (Client -> Server)
 | `data` Key | Type | Notes |
 |:--:|:--:|:--:|
@@ -149,34 +147,244 @@ All json is formatted with this structure. The data field can have any type insi
 }
 ```
 
-## Search
-search.dateModified
+## search.dateModified
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| min | Number | Required, unix timestamp |
+| max | Number | Required, unix timestamp |
+| count | Number | default 10 |
+| startPosition | Number | default 0 |
 
-search.dateAdded
+```json
+{
+    "event": "search.dateModified",
+    "data": {
+        "min": 1539070438,
+        "max": 1539070438,
+        "count": 10,
+        "startPosition": 0
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | Valid uuids |
+```json
+{
+    "event": "search.dateModified",
+    "data": [uuids],
+    "callback": ""
+}
+```
+## search.dateAdded
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| min | Number | Required, unix timestamp |
+| max | Number | Required, unix timestamp |
+| count | Number | default 10 |
+| startPosition | Number | default 0 |
 
-search.artist
+```json
+{
+    "event": "search.dateAdded",
+    "data": {
+        "min": 1539070438,
+        "max": 1539070438,
+        "count": 10,
+        "startPosition": 0
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | Valid uuids |
+```json
+{
+    "event": "search.dateAdded",
+    "data": [uuids],
+    "callback": ""
+}
+```
+## search.artist
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| name | String | Required |
+| count | Number | default 10 |
+| startPosition | Number | default 0 |
 
-search.tags
+```json
+{
+    "event": "search.artist",
+    "data": {
+        "name": "",
+        "count": 10,
+        "startPosition": 0
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | Valid uuids |
+```json
+{
+    "event": "search.artist",
+    "data": [uuids],
+    "callback": ""
+}
+```
+## search.tags
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| tags | String Array | Required |
+| count | Number | default 10 |
+| startPosition | Number | default 0 |
+
+```json
+{
+    "event": "search.artist",
+    "data": {
+        "tags": [""],
+        "count": 10,
+        "startPosition": 0
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | Valid uuids with ALL tags |
+```json
+{
+    "event": "search.artist",
+    "data": [uuids],
+    "callback": ""
+}
+```
 
 #### Not Yet Implemented
 search.randomByArtist
 
 search.randomByTags
 
-## Authenticate
-authenticate.init
-
-authenticate.submit
-
-## Get
- get.single
+## authenticate.init
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String | Required, User Id |
 ```json
 {
-
+    "event": "authenticate.init",
+    "data": "1234",
+    "callback": ""
 }
 ```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| beginAuth | Boolean | Always true, else sends an error |
+```json
+{
+    "event": "authenticate.init",
+    "data": {
+        "beginAuth": true
+    },
+    "callback": ""
+}
+```
+## authenticate.submit
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String | Required, sent via [Discord Bot](https://github.com/Bob620/gazou-server/wiki/Discord-Bot-1.0.x) |
 
-get.batch
+```json
+{
+    "event": "authenticate.submit",
+    "data": "8sEe4n",
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | Boolean | Always true, else sends and error |
+```json
+{
+    "event": "authenticate.submit",
+    "data": {
+        "authed": true
+    },
+    "callback": ""
+}
+```
+## get.single
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| uuid | String | Required |
+
+```json
+{
+    "event": "get.single",
+    "data": {
+        "uuid": ""
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| [uuid | Object | Literally the uuid |
+```json
+{
+    "event": "get.single",
+    "data": {
+        [uuid]: [metadata]
+    },
+    "callback": ""
+}
+```
+## get.batch
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| [uuid] | Object |  |
+
+```json
+{
+    "event": "get.batch",
+    "data": {
+        "uuids": [""]
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+##### May not return all uuid's metadata, such as if they don't exist
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| [uuid] | Object | Literally the uuid, can have as many as requested |
+```json
+{
+    "event": "get.batch",
+    "data": {
+        [uuid]: [metadata]
+    },
+    "callback": ""
+}
+```
 
 #### Not Yet Implemented
 get.singleRandom
