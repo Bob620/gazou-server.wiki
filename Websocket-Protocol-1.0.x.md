@@ -137,7 +137,7 @@ All json is formatted with this structure. The data field can have any type insi
 | `data` Key | Type | Notes |
 |:--:|:--:|:--:|
 | uuid | String |  |
-| uploadLink | String | [Webserver](https://github.com/Bob620/gazou-server/wiki/webserver) |
+| uploadLink | String | [Webserver](https://github.com/Bob620/gazou-server/wiki/Webserver-1.0.x) |
 ```json
 {
     "event": "upload",
