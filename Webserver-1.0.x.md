@@ -1,5 +1,9 @@
-# Websocket Protocol 1.0.x
-## Errors (Server -> Client)
+## Success Codes (Server -> Client)
+200 - The request was successful and is returning data
+
+201 - The request was successful and a new resource was created
+
+## Error Codes (Server -> Client)
 500 - Something went wrong internally
 
 400 - Invalid data was sent to the server to a valid URL
@@ -13,14 +17,20 @@
 **POST** */upload/[uuid]*
 This URL should be provided by the socket when a successful [metadata upload](https://github.com/Bob620/gazou-server/wiki/Websocket-Protocol-1.0.x#upload) returns to the client
 
-**Content-Type:** multipart/form-data
+**enctype:** multipart/form-data
+**Content-Type:** image/jpeg ***or*** image/png ***or*** image/gif
 
 | Key | Value | Notes |
 |:--:|:--:|:--:|
 | image | * | Required |
 
 #### Server Response on Success
-Returns status 200
+Returns status 201
+```json
+{
+    "link": ""
+}
+```
 
 ## get/single
 #### (Client -> Server)
