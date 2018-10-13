@@ -1,8 +1,11 @@
 # Websocket Protocol 1.0.x
 ## Errors (Server -> Client)
 500 - Something went wrong internally
+
 400 - Invalid data was sent to the server to a valid URL
+
 404 - URL not found
+
 410 - Upload URL isn't valid and should never be valid again (assuming you got it from the ws server)
 
 ## upload
