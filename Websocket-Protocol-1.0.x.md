@@ -1,4 +1,3 @@
-# Websocket Protocol 1.0.x
 All json is formatted with this structure. The data field can have any type inside it, as defined by the specific call
 ```json
 {
