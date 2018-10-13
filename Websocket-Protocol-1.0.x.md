@@ -1,3 +1,5 @@
+
+# Websocket Protocol 1.0.x
 All json is formatted with this structure. The data field can have any type inside it, as defined by the specific call
 ```json
 {
@@ -345,7 +347,7 @@ search.randomByTags
 #### Server Response on Success
 | `data` Key | Type | Notes |
 |:--:|:--:|:--:|
-| [uuid | Object | Literally the uuid |
+| [uuid] | Object | Literally the uuid |
 ```json
 {
     "event": "get.single",
@@ -359,7 +361,7 @@ search.randomByTags
 #### (Client -> Server)
 | `data` Key | Type | Notes |
 |:--:|:--:|:--:|
-| [uuid] | Object |  |
+| uuids | String Array | Required |
 
 ```json
 {
@@ -379,7 +381,7 @@ search.randomByTags
 {
     "event": "get.batch",
     "data": {
-        [uuid]: [metadata]
+        [uuid]: {metadata}
     },
     "callback": ""
 }
@@ -389,3 +391,63 @@ search.randomByTags
 get.singleRandom
 
 get.batchRandom
+
+## has.singleHash
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| hash | String | Required |
+
+```json
+{
+    "event": "has.singleHash",
+    "data": {
+        "hash": ""
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+##### Will return the hash if it exists
+| `data` | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | Literally the hash |
+```json
+{
+    "event": "has.singleHash",
+    "data": [
+        hash
+    ],
+    "callback": ""
+}
+```
+
+## has.batchHash
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| hashes |  |  |
+
+```json
+{
+    "event": "has.batchHash",
+    "data": {
+        "uuids": [""]
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+##### Will return the hashes that exist
+| `data` | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | Literally the hash, can have as many as requested |
+```json
+{
+    "event": "has.batchHash",
+    "data": [
+        hash
+    ],
+    "callback": ""
+}
+```
