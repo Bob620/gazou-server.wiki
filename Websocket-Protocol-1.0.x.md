@@ -286,7 +286,9 @@ search.randomByTags
 ```json
 {
     "event": "authenticate.init",
-    "data": "1234",
+    "data": :{
+        "id": "1234"
+    },
     "callback": ""
 }
 ```
@@ -312,7 +314,9 @@ search.randomByTags
 ```json
 {
     "event": "authenticate.submit",
-    "data": "8sEe4n",
+    "data": {
+        "token": "8sEe4n"
+    },
     "callback": ""
 }
 ```
