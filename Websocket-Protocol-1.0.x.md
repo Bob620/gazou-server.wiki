@@ -432,7 +432,7 @@ get.batchRandom
 {
     "event": "has.batchHash",
     "data": {
-        "uuids": [""]
+        "hashes": [""]
     },
     "callback": ""
 }
