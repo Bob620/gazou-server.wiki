@@ -118,6 +118,7 @@ All json is formatted with this structure. The data field can have any type insi
 | `data` Key | Type | Notes |
 |:--:|:--:|:--:|
 | hash | String | Required |
+| hash | String  | Required, jpg, png, jpeg, or gif |
 | artist | String |  |
 | tags | String Array |  |
 
@@ -126,6 +127,7 @@ All json is formatted with this structure. The data field can have any type insi
     "event": "upload",
     "data": {
         "hash": "",
+        "type": "",
         "artist": "",
         "tags": [""]
     },
