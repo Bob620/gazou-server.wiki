@@ -254,7 +254,7 @@ All json is formatted with this structure. The data field can have any type insi
 
 ```json
 {
-    "event": "search.artist",
+    "event": "search.tags",
     "data": {
         "tags": [""],
         "count": 10,
@@ -269,16 +269,73 @@ All json is formatted with this structure. The data field can have any type insi
 |  | String Array | Valid uuids with ALL tags |
 ```json
 {
-    "event": "search.artist",
+    "event": "search.tags",
     "data": [uuids],
     "callback": ""
 }
 ```
 
-#### Not Yet Implemented
-search.randomByArtist
+## search.randomByArtist
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| artist | String | Required |
+| count | Number | default 1 |
+| startPosition | Number | default 0 |
 
-search.randomByTags
+```json
+{
+    "event": "search.randomByArtist",
+    "data": {
+        "tags": [""],
+        "count": 1,
+        "startPosition": 0
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | Valid random uuids with artist |
+```json
+{
+    "event": "search.randomByArtist",
+    "data": [uuid],
+    "callback": ""
+}
+```
+## search.randomByTags
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| tags | String Array | Required |
+| count | Number | default 10 |
+| startPosition | Number | default 0 |
+##### Currently supports up to 1 tag.
+
+```json
+{
+    "event": "search.randomByTags",
+    "data": {
+        "tags": [""],
+        "count": 1,
+        "startPosition": 0
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | Valid random uuids with ALL tags |
+```json
+{
+    "event": "search.randomByTags",
+    "data": [uuids],
+    "callback": ""
+}
+```
 
 ## authenticate.init
 #### (Client -> Server)
@@ -288,7 +345,7 @@ search.randomByTags
 ```json
 {
     "event": "authenticate.init",
-    "data": :{
+    "data": {
         "id": "1234"
     },
     "callback": ""
@@ -393,10 +450,32 @@ search.randomByTags
 }
 ```
 
-#### Not Yet Implemented
-get.singleRandom
+## get.random
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| count | Number | Default 1 |
 
-get.batchRandom
+```json
+{
+    "event": "get.random",
+    "data": {
+        "count": 1
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String Array | random uuids, attempts to return as many as requested |
+```json
+{
+    "event": "get.batch",
+    "data": [uuids],
+    "callback": ""
+}
+```
 
 ## has.singleHash
 #### (Client -> Server)
