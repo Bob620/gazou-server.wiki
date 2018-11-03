@@ -497,7 +497,7 @@ All json is formatted with this structure. The data field can have any type insi
 | description | String | Description if any |
 ```json
 {
-    "event": "get.batch",
+    "event": "get.artist",
     "data": {
         "links": {
             "pixiv": "pixiv.com"
@@ -564,6 +564,51 @@ All json is formatted with this structure. The data field can have any type insi
     "data": [
         hash
     ],
+    "callback": ""
+}
+```
+
+## setArtist
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| artistName | String | Required |
+| metadata | Object | Required |
+
+```json
+{
+    "event": "setArtist",
+    "data": {
+        "artistName": "test"
+        "metadata": {
+            "description": "",
+            "addLinks": {
+                "pixiv": "http://pixiv.com"
+                "youtube": "http://youtube.com"
+            },
+            "removeLinks": [
+                "brokenLinkA"
+            ]
+        }
+    },
+    "callback": ""
+}
+```
+#### Server Response on Success
+##### Will return the hashes that exist
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| links | Object | link location mapped to a link name |
+| description | String | Description if any |
+```json
+{
+    "event": "setArtist",
+    "data": {
+        "links": {
+            "pixiv": "pixiv.com"
+        },
+        "description": ""
+    },
     "callback": ""
 }
 ```
