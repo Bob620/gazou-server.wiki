@@ -477,6 +477,37 @@ All json is formatted with this structure. The data field can have any type insi
 }
 ```
 
+## get.artist
+#### (Client -> Server)
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+|  | String | Artist's name |
+
+```json
+{
+    "event": "get.artist",
+    "data": "artistName",
+    "callback": ""
+}
+```
+#### Server Response on Success
+| `data` Key | Type | Notes |
+|:--:|:--:|:--:|
+| links | Object | link location mapped to a link name |
+| description | String | Description if any |
+```json
+{
+    "event": "get.batch",
+    "data": {
+        "links": {
+            "pixiv": "pixiv.com"
+        },
+        "description": ""
+    },
+    "callback": ""
+}
+```
+
 ## has.singleHash
 #### (Client -> Server)
 | `data` Key | Type | Notes |
